@@ -1,8 +1,8 @@
 # 소식 글쓰기 화면(Sveltia CMS) 설정
-# 3회차에서 GitHub 저장소를 만든 뒤 아래 repo 의 대괄호 두 곳을 채워 주세요.
+# GitHub 저장소: https://github.com/jooyy7-lab/tonginland
 backend:
   name: github
-  repo: "[내 GitHub 아이디]/[내 저장소 이름]"
+  repo: jooyy7-lab/tonginland
   branch: main
 
 # 글에 올린 사진이 저장되는 곳 (homepage/images/news)

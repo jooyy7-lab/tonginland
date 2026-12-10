@@ -3,5 +3,5 @@ Allow: /
 # 소식 글쓰기 관리자 화면은 검색에 나오지 않게 합니다
 Disallow: /admin/
 
-# 배포 후 입력: 공개 주소가 정해지면 아래 줄의 [배포 후 입력]을 실제 주소로 바꿉니다
-Sitemap: [배포 후 입력]/sitemap.xml
+# 배포 후 입력: 공개 주소가 정해지면 아래 줄의 https://jooyy7-lab.github.io/tonginland을 실제 주소로 바꿉니다
+Sitemap: https://jooyy7-lab.github.io/tonginland/sitemap.xml
