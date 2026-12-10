@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 공개 주소가 정해지면 build_site.js 맨 위 SITE.url 에 넣고 다시 실행하세요. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>[배포 후 입력]/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news/2026-12-10-parents-home-sale-moving.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news/2026-12-10-example.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+</urlset>
