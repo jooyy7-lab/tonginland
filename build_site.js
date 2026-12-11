@@ -25,7 +25,7 @@ const SITE = {
   url: process.env.SITE_URL || 'https://tonginland-n8ht.netlify.app',
   name: '통인부동산중개네트워크',
   phone: '1899-4924',                                    // 비우면 전화 버튼을 만들지 않음
-  quoteUrl: 'https://docs.google.com/forms/d/1Q5kAbgTwSP_3EccU4md1_oXG09p2OzRiF9DoLiHUgH8/viewform', // 비우면 견적 버튼을 만들지 않음
+  quoteUrl: '../index.html#quote', // 비우면 견적 버튼을 만들지 않음
   noindex: false,   // 사내 매뉴얼·교육용(검색 제외) 페이지라면 true → 모든 소식 페이지에 noindex, sitemap.xml 만들지 않음
 };
 /* ▲ 여기까지 */
@@ -333,7 +333,7 @@ function postPage(post) {
     publisher: { '@type': 'Organization', name: SITE.name },
   };
   const actions = [];
-  if (SITE.quoteUrl) actions.push(`<a class="btn btn-primary btn-lg" href="${esc(SITE.quoteUrl)}" target="_blank" rel="noopener">견적 문의하기</a>`);
+  if (SITE.quoteUrl) actions.push(`<a class="btn btn-primary btn-lg" href="${esc(SITE.quoteUrl)}"${/^https?:/.test(SITE.quoteUrl) ? ' target="_blank" rel="noopener"' : ''}>견적 문의하기</a>`);
   if (SITE.phone) actions.push(`<a class="btn btn-ghost btn-lg" href="tel:${esc(SITE.phone)}">전화로 상담하기 ${esc(SITE.phone)}</a>`);
 
   const body = `    <div class="container news-container">

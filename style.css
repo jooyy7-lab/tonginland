@@ -653,3 +653,125 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .reveal, .hero-item { opacity: 1; transform: none; }
   .section-dark, .cta-band, .site-footer { background: #fff; color: #000; }
 }
+
+/* ============================================================
+   회사소개 · 후기 · 고객의 소리 (2026-12-11 추가)
+   ============================================================ */
+/* 메뉴가 8개로 늘어 좁은 노트북 화면에서는 간격을 줄임 */
+@media (min-width: 1101px) and (max-width: 1360px) {
+  .nav { gap: 18px; }
+  .nav a { font-size: 14px; }
+}
+
+/* 회사소개 */
+.about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: start; }
+.about-history, .about-info { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 40px; }
+.about-sub { font-size: 20px; font-weight: 800; margin-bottom: 24px; }
+.history { position: relative; display: grid; gap: 18px; }
+.history::before { content: ""; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
+.history li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: baseline; }
+.history-year {
+  position: relative; z-index: 1; justify-self: start; padding: 2px 8px; border-radius: 999px;
+  background: var(--tint); color: var(--accent-strong); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums;
+}
+.history li:last-child .history-year { background: var(--accent-strong); color: #fff; }
+.history p { color: var(--ink-2); }
+.history li:last-child p { color: var(--ink); font-weight: 700; }
+.info-list { display: grid; gap: 0; }
+.info-list div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.info-list div:last-child { border-bottom: 0; }
+.info-list dt { color: var(--ink-2); font-size: 15px; }
+.info-list dd { margin: 0; font-weight: 600; }
+.info-list a { color: inherit; }
+.text-link { display: inline-block; margin-top: 20px; color: var(--accent-strong); font-weight: 700; text-decoration: none; }
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 후기 */
+.section-head--center { margin-left: auto; margin-right: auto; text-align: center; }
+#review .section-head { margin-bottom: 40px; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 56px; }
+.review-card { margin: 0; padding: 32px; background: var(--tint); border-radius: var(--radius); }
+.review-tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent-strong); margin-bottom: 12px; }
+.review-card blockquote { margin: 0; font-size: 17px; font-weight: 600; }
+.review-card figcaption { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.review-more { margin-top: 40px; text-align: center; }
+
+/* 고객의 소리 (흰 카드 + 아이콘 입력 칸 디자인) */
+.voice-wrap { display: grid; grid-template-columns: 380px 1fr; gap: 80px; align-items: start; }
+.voice-form {
+  display: flex; flex-direction: column; gap: 10px; max-width: 560px;
+  background: #fff; padding: 36px; border-radius: 20px;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.vf-label { color: #151717; font-weight: 600; padding: 0; margin-top: 6px; }
+.vf-label em { font-style: normal; font-size: 13px; color: var(--accent-strong); margin-left: 4px; }
+.vf-label small { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-left: 4px; }
+
+.voice-types { border: 0; margin: 0 0 4px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.voice-types legend { margin-bottom: 10px; }
+.vf-choice {
+  height: 50px; border-radius: 10px; display: flex; justify-content: center; align-items: center; gap: 8px;
+  font-weight: 500; border: 1px solid #ededef; background: #fff; cursor: pointer; transition: .2s ease-in-out;
+}
+.vf-choice:hover { border-color: var(--accent-strong); }
+.vf-choice:has(input:checked) { border-color: var(--accent-strong); color: var(--accent-strong); font-weight: 700; }
+.vf-choice input { margin: 0; accent-color: var(--accent-strong); }
+
+.vf-input {
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 14px;
+  border: 1.5px solid #ecedec; border-radius: 10px; transition: .2s ease-in-out;
+}
+.vf-input:focus-within { border-color: var(--accent-strong); }
+.vf-input svg { width: 20px; height: 20px; flex: none; fill: none; stroke: #151717; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vf-input input, .vf-input textarea {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent;
+  font: inherit; color: var(--ink);
+}
+.vf-input--area { height: auto; align-items: flex-start; padding-top: 14px; padding-bottom: 14px; }
+.vf-input--area svg { margin-top: 2px; }
+.vf-input--area textarea { resize: vertical; line-height: 1.6; min-height: 110px; }
+
+.vf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.vf-agree { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.vf-agree input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent-strong); }
+.vf-link { font-size: 14px; color: var(--accent-strong); font-weight: 500; text-decoration: none; }
+.vf-link:hover { text-decoration: underline; }
+
+.vf-submit {
+  margin: 14px 0 0; height: 50px; width: 100%; border: 0; border-radius: 10px;
+  background: #151717; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s;
+}
+.vf-submit:hover { background: #2a2c30; }
+.vf-submit[disabled] { opacity: .6; pointer-events: none; }
+.voice-status { min-height: 1.4em; text-align: center; font-size: 14px; font-weight: 700; color: var(--accent-strong); }
+.voice-status:empty { min-height: 0; }
+.voice-status.is-error { color: #b42318; }
+
+.vf-or { display: flex; align-items: center; gap: 12px; margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.vf-or::before, .vf-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.vf-alt { display: flex; gap: 10px; }
+.vf-alt-btn {
+  flex: 1; height: 50px; border-radius: 10px; display: flex; justify-content: center; align-items: center; gap: 10px;
+  font-weight: 500; color: #151717; text-decoration: none; border: 1px solid #ededef; background: #fff; transition: .2s ease-in-out;
+}
+.vf-alt-btn:hover { border-color: var(--accent-strong); }
+.vf-alt-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.vf-alt-btn--kakao svg { fill: #FEE500; stroke: #191919; }
+
+@media (max-width: 1100px) {
+  .voice-wrap { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .about-history, .about-info { padding: 28px 22px; }
+  .info-list div { grid-template-columns: 1fr; gap: 2px; }
+  .voice-form { padding: 26px 20px; }
+  .voice-types { grid-template-columns: 1fr 1fr; }
+  .vf-alt { flex-direction: column; }
+}
+
+/* 견적 문의 양식 (구글폼으로 전송, 고객의 소리와 같은 디자인) */
+.quote-form { display: flex; flex-direction: column; gap: 10px; text-align: left; margin-top: 4px; }
+.quote-form .vf-label:first-child { margin-top: 0; }

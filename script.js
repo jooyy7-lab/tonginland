@@ -213,4 +213,57 @@
   });
   window.addEventListener('hashchange', openPrivacy);
   openPrivacy();
+
+  /* 고객의 소리: Netlify Forms로 보내고 페이지 이동 없이 결과 안내 */
+  var voice = document.querySelector('form[name="voice"]');
+  if (voice && window.fetch) {
+    var status = voice.querySelector('.voice-status');
+    var submit = voice.querySelector('button[type="submit"]');
+    voice.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!voice.reportValidity()) return;
+      submit.disabled = true;
+      status.classList.remove('is-error');
+      status.textContent = '보내는 중입니다…';
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(voice)).toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        voice.reset();
+        status.textContent = '소중한 의견 감사합니다. 잘 전달되었습니다.';
+      }).catch(function () {
+        status.classList.add('is-error');
+        status.textContent = '전송에 실패했습니다. 잠시 후 다시 시도하시거나 1899-4924로 연락 주세요.';
+      }).then(function () { submit.disabled = false; });
+    });
+  }
+
+  /* 견적 문의: 입력값을 구글폼으로 보내고 페이지에서 결과 안내 */
+  var quote = document.querySelector('form.quote-form');
+  if (quote && window.fetch) {
+    var qStatus = quote.querySelector('.voice-status');
+    var qSubmit = quote.querySelector('button[type="submit"]');
+    quote.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!quote.reportValidity()) return;
+      qSubmit.disabled = true;
+      qStatus.classList.remove('is-error');
+      qStatus.textContent = '보내는 중입니다…';
+      // 구글폼은 다른 사이트라 응답 내용을 읽을 수 없어(no-cors), 전송이 끝나면 접수된 것으로 안내합니다.
+      fetch(quote.action, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(quote)).toString()
+      }).then(function () {
+        quote.reset();
+        qStatus.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.';
+      }).catch(function () {
+        qStatus.classList.add('is-error');
+        qStatus.textContent = '전송에 실패했습니다. 1899-4924나 카카오톡으로 연락 주세요.';
+      }).then(function () { qSubmit.disabled = false; });
+    });
+  }
 })();
