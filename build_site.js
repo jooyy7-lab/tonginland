@@ -22,7 +22,7 @@ const path = require('path');
 const SITE = {
   // 웹페이지 공개 주소. 정해지면 넣어 주세요. 예) 'https://tongin.netlify.app' (끝에 / 없이)
   // 비워 두면 '[배포 후 입력]'이 그대로 남습니다. Netlify 환경변수 SITE_URL 로 넣어도 됩니다.
-  url: process.env.SITE_URL || 'https://jooyy7-lab.github.io/tonginland',
+  url: process.env.SITE_URL || 'https://tonginland-n8ht.netlify.app',
   name: '통인부동산중개네트워크',
   phone: '1899-4924',                                    // 비우면 전화 버튼을 만들지 않음
   quoteUrl: 'https://docs.google.com/forms/d/1Q5kAbgTwSP_3EccU4md1_oXG09p2OzRiF9DoLiHUgH8/viewform', // 비우면 견적 버튼을 만들지 않음
