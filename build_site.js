@@ -446,6 +446,32 @@ ${entries.map((e) => `  <url>\n    <loc>${esc(e.loc)}</loc>${e.lastmod ? `\n    
 `;
 }
 
+/* ---------- rss.xml (네이버 서치어드바이저 등 RSS 제출용) ---------- */
+function rss(posts) {
+  const rfc = (iso) => new Date(`${iso}T09:00:00+09:00`).toUTCString();
+  const latest = posts.find((p) => p.date);
+  const items = posts.slice(0, 50).map((p) => {
+    const url = `${BASE}/news/${encodeURIComponent(p.slug)}.html`;
+    return `    <item>
+      <title>${esc(p.title)}</title>
+      <link>${esc(url)}</link>
+      <guid isPermaLink="true">${esc(url)}</guid>
+      <description>${esc(p.summary || `${SITE.name} 소식: ${p.title}`)}</description>${p.category ? `\n      <category>${esc(p.category)}</category>` : ''}${p.date ? `\n      <pubDate>${rfc(p.date.iso)}</pubDate>` : ''}
+    </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>${esc(SITE.name)} 소식</title>
+    <link>${esc(`${BASE}/news.html`)}</link>
+    <description>${esc(`${SITE.name}의 부동산 중개·이사 소식과 안내`)}</description>
+    <language>ko</language>${latest ? `\n    <lastBuildDate>${rfc(latest.date.iso)}</lastBuildDate>` : ''}
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+}
+
 /* ---------- 실행 ---------- */
 function build() {
   console.log('소식 페이지를 만듭니다...');
@@ -489,6 +515,9 @@ function build() {
   } else {
     writeText(sm, sitemap(posts));
     console.log('  · sitemap.xml 에 소식 주소를 넣었습니다.');
+    // 5) RSS (최신 글 50개)
+    writeText(path.join(DIST, 'rss.xml'), rss(posts));
+    console.log('  · rss.xml 을 만들었습니다.');
   }
 
   if (!SITE.url) warnings.push('공개 주소가 아직 비어 있어 대표 주소(canonical)·sitemap 에 [배포 후 입력]이 남아 있습니다. build_site.js 맨 위 SITE.url 에 넣어 주세요.');
