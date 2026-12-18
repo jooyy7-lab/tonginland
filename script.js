@@ -95,24 +95,25 @@
     });
   }
 
-  /* 5. 고객의 소리(voice.html): 구글 폼으로 보냄. action 이 비어 있으면 전화·카카오톡 안내 */
+  /* 5. 고객의 소리(voice.html): Netlify 주소에서는 Netlify Forms로 접수, 다른 주소에서는 전화·카카오톡 안내 */
   var voice = document.querySelector('form[name="voice"]');
   if (voice) {
     var vStatus = voice.querySelector('.form-status');
     var vSubmit = voice.querySelector('button[type="submit"]');
-    var vAction = voice.getAttribute('action') || '';
+    var onNetlify = /netlify\.app$/.test(location.hostname);
     voice.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!voice.reportValidity()) return;
       vStatus.classList.remove('is-error');
-      if (vAction.indexOf('https://docs.google.com/') !== 0 || !window.fetch) {
+      if (!onNetlify || !window.fetch) {
         vStatus.innerHTML = '온라인 접수를 준비하고 있습니다. <a href="tel:1899-4924">1899-4924</a> 또는 <a href="https://pf.kakao.com/_xkhIxfj/" target="_blank" rel="noopener">카카오톡 채널</a>로 의견을 남겨 주세요.';
         return;
       }
       vSubmit.disabled = true;
       vStatus.textContent = '보내는 중입니다…';
-      fetch(vAction, { method: 'POST', mode: 'no-cors', body: new FormData(voice) })
-        .then(function () {
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(voice)).toString() })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
           voice.reset();
           vStatus.textContent = '소중한 의견 감사합니다. 잘 전달되었습니다.';
         }).catch(function () {

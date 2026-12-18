@@ -1,4 +1,7 @@
-# Netlify 설정: 올릴 때마다 소식 페이지를 새로 만들고 dist 폴더를 공개합니다.
+# Netlify 설정: 소식 페이지를 만들고 dist 폴더를 공개합니다.
+# 무료 크레딧을 아끼려고, 한국 시간 월요일에 올라온 것만 새로 공개합니다.
+# 급하게 바로 공개해야 하면 커밋 메시지에 [deploy] 를 넣어 올리세요.
 [build]
   command = "node build_site.js"
   publish = "dist"
+  ignore = '[ "$(TZ=Asia/Seoul date +%u)" != "1" ] && ! git log -1 --pretty=%B | grep -qF "[deploy]"'
