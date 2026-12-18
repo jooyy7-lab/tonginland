@@ -12,6 +12,24 @@
     onScroll();
   }
 
+  /* 1-1. Netlify 주소 표시(하단 배지 자리 비우기용) */
+  if (/netlify\.app$/.test(location.hostname)) document.documentElement.classList.add('on-netlify');
+
+  /* 1-1-2. 휴대폰 메뉴 열고 닫기 */
+  var menuBtn = document.querySelector('.menu-toggle');
+  if (header && menuBtn) {
+    var setMenu = function (open) {
+      header.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('menu-open')); });
+    header.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 960) setMenu(false); });
+  }
+
   /* 1-2. 로고를 누르면 맨 위로 (같은 페이지 안에서) */
   document.querySelectorAll('a.brand[href="#top"]').forEach(function (logo) {
     logo.addEventListener('click', function (e) {

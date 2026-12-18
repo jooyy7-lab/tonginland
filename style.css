@@ -306,6 +306,9 @@ button, input { font: inherit; color: inherit; }
 /* ---------- 휴대폰 하단 바 ---------- */
 .mobile-bar { display: none; }
 
+/* ---------- 휴대폰 메뉴 버튼(햄버거) ---------- */
+.menu-toggle { display: none; }
+
 /* ---------- 고객의 소리 페이지 ---------- */
 .page-main { padding: calc(var(--header-h) + 72px) 0 var(--section-pad); }
 .voice-form { margin-top: 48px; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); background: var(--gray); }
@@ -327,8 +330,29 @@ button, input { font: inherit; color: inherit; }
 /* ---------- 반응형 ---------- */
 .br-pc { display: inline; }
 @media (max-width: 960px) {
-  .nav { display: none; }
+  .header-inner { gap: 12px; }
   .header-cta { margin-left: auto; }
+  .menu-toggle {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 0 11px; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+  }
+  .menu-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s var(--ease), opacity .2s; }
+  .menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav {
+    position: fixed; top: var(--header-h); left: 0; right: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0; padding: 8px 24px 24px;
+    background: #fff; box-shadow: 0 16px 32px rgba(25,31,40,.10);
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s;
+  }
+  .menu-open .nav { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease); }
+  .nav a { padding: 16px 4px; font-size: 18px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .nav a:last-child { border-bottom: 0; }
+  .nav a::after { display: none; }
+  .menu-open.site-header { background: #fff; box-shadow: 0 1px 0 var(--line); }
   .stats, .benefits { grid-template-columns: 1fr; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .feature, .about, .quote { grid-template-columns: 1fr; }
@@ -337,8 +361,10 @@ button, input { font: inherit; color: inherit; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  :root { --header-h: 76px; }
-  .brand img { width: 172px; }
+  :root { --header-h: 84px; }
+  .brand img { width: 204px; }
+  .header-cta { display: none; }
+  .menu-toggle { margin-left: auto; margin-right: -8px; }
   .br-pc { display: none; }
   .hero { align-items: flex-end; }
   .hero-media img { object-position: 78% center; }
@@ -364,6 +390,9 @@ button, input { font: inherit; color: inherit; }
   .mobile-bar a { padding: 15px; border-radius: 14px; text-align: center; font-weight: 700; text-decoration: none; }
   .mobile-bar-call { background: var(--gray); }
   .mobile-bar-form { background: var(--accent-strong); color: #fff; }
+  /* Netlify 주소에서는 오른쪽 아래 "Powered by Netlify" 표시가 버튼을 가리지 않도록 하단 바를 위로 띄움 */
+  .on-netlify .mobile-bar { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .on-netlify .site-footer { padding-bottom: 180px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
