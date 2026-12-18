@@ -12,6 +12,56 @@
     onScroll();
   }
 
+  /* 1-2. 로고를 누르면 맨 위로 (같은 페이지 안에서) */
+  document.querySelectorAll('a.brand[href="#top"]').forEach(function (logo) {
+    logo.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+
+  /* 1-3. 메인 문구 글자 등장 효과 (줄바꿈·강조색은 그대로, 단어는 줄 중간에서 끊기지 않게) */
+  var heroTitle = document.querySelector('.hero-title');
+  if (heroTitle && !reduceMotion) {
+    var charIndex = 0;
+    var splitNode = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var word = document.createElement('span');
+            word.className = 'split-word';
+            word.setAttribute('aria-hidden', 'true');
+            Array.from(part).forEach(function (ch) {
+              var c = document.createElement('span');
+              c.className = 'split-char';
+              c.textContent = ch;
+              c.style.animationDelay = (charIndex++ * 0.05) + 's';
+              word.appendChild(c);
+            });
+            frag.appendChild(word);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+          splitNode(child);
+        }
+      });
+    };
+    heroTitle.setAttribute('aria-label', heroTitle.textContent.replace(/\s+/g, ' ').trim());
+    splitNode(heroTitle);
+    heroTitle.classList.add('split-on');
+    var startSplit = function () { heroTitle.classList.add('split-go'); };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(startSplit);
+      setTimeout(startSplit, 1200);
+    } else {
+      startSplit();
+    }
+  }
+
   /* 2. 스크롤 등장 (같은 묶음 안에서는 0.08초 간격) */
   var revealEls = document.querySelectorAll('.reveal');
   if (!reduceMotion && 'IntersectionObserver' in window && revealEls.length) {

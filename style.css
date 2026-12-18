@@ -18,7 +18,7 @@
   --radius-sm: 16px;
   --ease: cubic-bezier(.22, .61, .36, 1);
   --container: 1140px;
-  --header-h: 80px;
+  --header-h: 96px;
   --section-pad: clamp(96px, 14vw, 180px);
   /* 소식 페이지(news.css)에서 쓰는 이름 */
   --tint: var(--gray);
@@ -93,10 +93,21 @@ button, input { font: inherit; color: inherit; }
 }
 .site-header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 40px; }
-.brand img { width: 190px; height: auto; }
+.brand { display: block; flex: none; }
+.brand img { width: 236px; height: auto; display: block; }
 .nav { display: flex; gap: 32px; margin-left: auto; }
-.nav a { font-size: 16px; font-weight: 600; color: var(--ink-2); text-decoration: none; transition: color .2s; }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+/* 메뉴: 마우스를 올리면 글자가 진해지고 밑줄이 가운데에서 양옆으로 펼쳐짐 */
+.nav a {
+  position: relative; font-size: 16px; font-weight: 700; color: var(--ink-2); text-decoration: none;
+  transition: color 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav a::after {
+  content: ""; pointer-events: none; position: absolute; bottom: -4px; left: 50%; width: 0%; height: 2px;
+  background-color: var(--ink);
+  transition: width 400ms cubic-bezier(0.25, 0.8, 0.25, 1), left 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav a:hover, .nav a:focus-visible, .nav a[aria-current="page"] { color: var(--ink); }
+.nav a:hover::after, .nav a:focus-visible::after, .nav a[aria-current="page"]::after { width: 100%; left: 0%; }
 
 /* ---------- 1. 첫 화면 ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 48px) 0 72px; overflow: hidden; }
@@ -104,6 +115,12 @@ button, input { font: inherit; color: inherit; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
 .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.78) 38%, rgba(255,255,255,0) 68%); }
 .hero-title { font-size: clamp(44px, 7.4vw, 88px); font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; }
+/* 메인 문구 글자 등장 효과: 줄바꿈은 그대로 두고 글자 단위로 아래에서 올라옴 */
+.split-word { display: inline-block; white-space: nowrap; }
+.split-char { display: inline-block; }
+.split-on .split-char { opacity: 0; transform: translateY(40px); }
+.split-go .split-char { animation: split-rise 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+@keyframes split-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 .hero-lead { margin-top: 28px; font-size: clamp(18px, 2vw, 22px); color: var(--ink-2); max-width: 620px; }
 .hero-actions { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-actions .btn-ghost { background: rgba(255,255,255,.9); box-shadow: inset 0 0 0 1px var(--line); }
@@ -320,7 +337,8 @@ button, input { font: inherit; color: inherit; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .brand img { width: 150px; }
+  :root { --header-h: 76px; }
+  .brand img { width: 172px; }
   .br-pc { display: none; }
   .hero { align-items: flex-end; }
   .hero-media img { object-position: 78% center; }
