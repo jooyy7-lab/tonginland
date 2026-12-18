@@ -294,6 +294,7 @@ function slugify(name, used) {
   return out;
 }
 
+const TODAY_KST = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 function loadPosts() {
   if (!fs.existsSync(POSTS_DIR)) { warn('content/posts 폴더가 없습니다.'); return []; }
   const used = new Set();
@@ -305,6 +306,8 @@ function loadPosts() {
     if (!data.title) { warn(`${where}: title(제목)이 없어 건너뜁니다.`); continue; }
     const date = parseDate(data.date);
     if (!date) warn(`${where}: date(작성일)가 없거나 형식이 달라 날짜 없이 만듭니다. (예: 2026-12-10)`);
+    // 예약 발행: 날짜가 오늘(한국 시간)보다 뒤인 글은 그날이 될 때까지 올리지 않음
+    if (date && date.iso > TODAY_KST) { console.log(`  · 예약 글이라 ${date.iso}에 올라감: ${file}`); continue; }
     posts.push({
       file, where, body, date,
       title: String(data.title),
@@ -333,7 +336,7 @@ function postPage(post) {
     publisher: { '@type': 'Organization', name: SITE.name },
   };
   const actions = [];
-  if (SITE.quoteUrl) actions.push(`<a class="btn btn-primary btn-lg" href="${esc(SITE.quoteUrl)}"${/^https?:/.test(SITE.quoteUrl) ? ' target="_blank" rel="noopener"' : ''}>견적 문의하기</a>`);
+  if (SITE.quoteUrl) actions.push(`<a class="btn btn-primary btn-lg" href="${esc(SITE.quoteUrl)}"${/^https?:/.test(SITE.quoteUrl) ? ' target="_blank" rel="noopener"' : ''}>상담 신청하기</a>`);
   if (SITE.phone) actions.push(`<a class="btn btn-ghost btn-lg" href="tel:${esc(SITE.phone)}">전화로 상담하기 ${esc(SITE.phone)}</a>`);
 
   const body = `    <div class="container news-container">
@@ -359,7 +362,7 @@ ${markdown(post.body, post.title, prefix, post.where)}
       </article>
 
       <aside class="post-end" aria-label="상담 안내">
-        <p class="post-end-title">부모님 집 정리, 매매부터 이사까지 한 곳에서 상담하세요</p>
+        <p class="post-end-title">집 매매부터 정리, 이사까지 한 곳에서 상담하세요</p>
         ${actions.length ? `<div class="post-end-actions">\n          ${actions.join('\n          ')}\n        </div>` : ''}
         <p class="post-end-links">
           <a href="${prefix}index.html">← 웹페이지로 돌아가기</a>
@@ -374,7 +377,7 @@ ${markdown(post.body, post.title, prefix, post.where)}
     description,
     canonical: url,
     ogType: 'article',
-    ogImage: post.image ? absFor(post.image) : `${BASE}/images/hero.png`,
+    ogImage: post.image ? absFor(post.image) : `${BASE}/images/og-image.jpg`,
     jsonld: jsonLd(article),
     body,
     current: true,
@@ -419,11 +422,27 @@ ${posts.length ? `      <ul class="news-list">\n${cards}\n      </ul>` : '      
     description: `${SITE.name}의 부동산 중개·이사 준비 소식과 안내 글 모음입니다.`,
     canonical: `${BASE}/news.html`,
     ogType: 'website',
-    ogImage: `${BASE}/images/hero.png`,
+    ogImage: `${BASE}/images/og-image.jpg`,
     jsonld: '',
     body,
     current: true,
   });
+}
+
+/* ---------- 홈페이지 '소식' 칸: 최신 글 3개 ---------- */
+function latestCards(posts) {
+  const list = posts.slice(0, 3);
+  if (!list.length) return '        <p class="news-empty">새 소식을 준비하고 있습니다.</p>';
+  const items = list.map((p) => `          <li>
+            <a href="news/${encodeURIComponent(p.slug)}.html">
+              <div class="nl-thumb">${p.image
+                ? `<img src="${srcFor(p.image, '')}" alt="${esc(p.title)}" loading="lazy">`
+                : '<div class="nl-ph"><img src="images/icon-1-request.webp" alt="" loading="lazy"></div>'}</div>
+              <p class="nl-meta">${p.category ? `<span>${esc(p.category)}</span>` : ''}${p.date ? `<time datetime="${p.date.iso}">${showDate(p.date)}</time>` : ''}</p>
+              <h3 class="nl-title">${esc(p.title)}</h3>
+            </a>
+          </li>`).join('\n');
+  return `        <ul class="news-latest">\n${items}\n        </ul>`;
 }
 
 /* ---------- sitemap.xml ---------- */
@@ -492,6 +511,9 @@ function build() {
   if (HEADER) index = index.replace(HEADER, header);
   if (FOOTER) index = index.replace(FOOTER, footer);
   if (SITE.url) index = index.split(PLACEHOLDER).join(BASE);
+  const latestRe = /<!-- NEWS:LATEST -->[\s\S]*?<!-- \/NEWS:LATEST -->/;
+  if (latestRe.test(index)) index = index.replace(latestRe, () => latestCards(loadPosts()));
+  else warn('index.html 에서 <!-- NEWS:LATEST --> 표시 자리를 찾지 못해 최신 소식을 넣지 못했습니다.');
   if (SITE.noindex && !/name="robots"/.test(index)) index = index.replace('</title>', '</title>\n  <meta name="robots" content="noindex, nofollow">');
   writeText(distIndex, index);
 

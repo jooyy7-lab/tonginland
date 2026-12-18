@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고객의 소리 | 통인부동산중개네트워크</title>
+  <meta name="description" content="통인부동산중개네트워크의 상담·거래·이사 과정에서 느끼신 점을 남겨 주세요.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="통인부동산중개네트워크 처음으로">
+        <img src="images/logo.png" alt="통인부동산중개네트워크 로고" width="142" height="54">
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="index.html#services">서비스</a>
+        <a href="index.html#process">진행 순서</a>
+        <a href="index.html#benefit">비용 안내</a>
+        <a href="index.html#about">회사소개</a>
+        <a href="index.html#faq">자주 묻는 질문</a>
+        <a href="news.html">소식</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="index.html#quote">상담 신청</a>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="container narrow">
+      <p class="eyebrow">고객의 소리</p>
+      <h1 class="section-title">칭찬도, 불편했던 점도<br>들려주세요</h1>
+      <p class="section-lead">상담이나 거래, 이사 과정에서 느끼신 점을 남겨 주세요. 보내 주신 의견은 저희가 직접 읽고 서비스에 반영합니다.</p>
+
+      <!-- 접수 방식: Netlify Forms. 보낸 내용은 Netlify 관리 화면 > Forms > voice 에서 봅니다. -->
+      <form class="voice-form" name="voice" method="POST" action="/voice.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="voice">
+        <p class="hp" hidden><label>이 칸은 비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <fieldset class="voice-types">
+          <legend class="field-label">의견 종류</legend>
+          <label class="choice"><input type="radio" name="type" value="칭찬" required><span>칭찬</span></label>
+          <label class="choice"><input type="radio" name="type" value="불편·개선"><span>불편·개선</span></label>
+          <label class="choice"><input type="radio" name="type" value="제안"><span>제안</span></label>
+          <label class="choice"><input type="radio" name="type" value="기타"><span>기타</span></label>
+        </fieldset>
+
+        <label class="field-label" for="vf-message">내용 (필수)</label>
+        <textarea class="field" id="vf-message" name="message" rows="6" required maxlength="2000" placeholder="어떤 서비스를 이용하셨는지, 좋았거나 아쉬웠던 점을 적어 주세요"></textarea>
+
+        <label class="field-label" for="vf-name">성함 (선택)</label>
+        <input class="field" id="vf-name" type="text" name="name" autocomplete="name" placeholder="성함을 입력해 주세요">
+
+        <label class="field-label" for="vf-contact">연락처 (답변을 원하시면)</label>
+        <input class="field" id="vf-contact" type="text" name="contact" autocomplete="tel" placeholder="전화번호 또는 이메일">
+
+        <label class="agree"><input type="checkbox" name="agree" value="동의" required> <span>개인정보 수집·이용에 동의합니다 (필수)</span></label>
+        <details class="privacy">
+          <summary>개인정보 수집·이용 안내 보기</summary>
+          <dl>
+            <div><dt>수집 항목</dt><dd>성함, 연락처 (모두 선택)</dd></div>
+            <div><dt>이용 목적</dt><dd>의견 확인과 답변 연락</dd></div>
+            <div><dt>보유 기간</dt><dd>회사 개인정보처리방침에 따릅니다.</dd></div>
+            <div><dt>동의 거부</dt><dd>동의하지 않으실 수 있으며, 이 경우 의견은 접수되지 않습니다. 전화로도 의견을 남기실 수 있습니다.</dd></div>
+            <div><dt>문의</dt><dd><a href="tel:1899-4924">1899-4924</a></dd></div>
+          </dl>
+          <a class="privacy-link" href="https://tonginland.com/privacy-policy" target="_blank" rel="noopener">개인정보처리방침 전문 보기 ↗</a>
+        </details>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit">의견 보내기</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <img src="images/logo.png" alt="통인부동산중개네트워크 로고" class="footer-logo" width="120" height="46" loading="lazy">
+        <nav class="footer-links" aria-label="바로가기">
+          <a href="index.html">홈</a>
+          <a href="news.html">소식</a>
+          <a href="https://tonginland.com/" target="_blank" rel="noopener">회사 홈페이지 ↗</a>
+          <a href="https://tonginland.com/privacy-policy" target="_blank" rel="noopener"><strong>개인정보처리방침</strong></a>
+        </nav>
+      </div>
+      <ul class="sns" aria-label="SNS 바로가기">
+        <li><a class="sns-insta" href="https://www.instagram.com/tonginland2026/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.9" cy="7.1" r="1.2" fill="currentColor"/></svg></a></li>
+        <li><a class="sns-blog" href="https://blog.naver.com/tonginhome" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4.2l3.7 6V5H18v14h-4.2l-3.7-6v6H6z" fill="currentColor"/></svg></a></li>
+        <li><a class="sns-kakao" href="https://pf.kakao.com/_xkhIxfj/" target="_blank" rel="noopener" aria-label="카카오톡 채널 (새 창)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-4.97 0-9 3.1-9 6.9 0 2.45 1.66 4.6 4.17 5.83l-.9 3.27c-.08.3.26.53.51.36l3.9-2.6c.43.05.87.08 1.32.08 4.97 0 9-3.09 9-6.94S16.97 4.5 12 4.5z" fill="currentColor"/></svg></a></li>
+        <li><a class="sns-place" href="https://naver.me/G4Wo00pn" target="_blank" rel="noopener" aria-label="네이버 플레이스 (새 창)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.25 7 12 7 12s7-6.75 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/></svg></a></li>
+        <li><a class="sns-youtube" href="https://www.youtube.com/@tonginland" target="_blank" rel="noopener" aria-label="유튜브 (새 창)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></a></li>
+      </ul>
+      <dl class="footer-info">
+        <div><dt>상호</dt><dd>주식회사통인부동산중개네트워크</dd></div>
+        <div><dt>중개사무소 등록번호</dt><dd>제11650-2026-00401호</dd></div>
+        <div><dt>사업자등록번호</dt><dd>506-87-03563</dd></div>
+        <div><dt>주소</dt><dd>서울특별시 서초구 마방로 48, 5층(양재동, 통인빌딩)</dd></div>
+        <div><dt>전화</dt><dd><a href="tel:1899-4924">1899-4924</a> (평일 09:00~18:00)</dd></div>
+      </dl>
+      <p class="copyright">© 통인부동산중개네트워크</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="빠른 연락">
+    <a href="tel:1899-4924" class="mobile-bar-call">전화 상담</a>
+    <a href="index.html#quote" class="mobile-bar-form">상담 신청하기</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
